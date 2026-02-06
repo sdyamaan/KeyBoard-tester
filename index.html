@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyTest Pro - Professional Keyboard Tester</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent: #ffa500;
+            --accent-hover: #ff8c00;
+        }
+
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+        }
+
+        /* Landing Page Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,165,0,0.1) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102,126,234,0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffa500, #ff6b35, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: shimmer 3s infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .feature-item i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,165,0,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,165,0,0.4);
+        }
+
+        /* Main App Section */
+        .app-section {
+            display: none;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .app-header {
+            max-width: 1600px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+
+        .app-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .controls-container {
+            max-width: 1600px;
+            margin: 0 auto 30px;
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+
+        .control-section {
+            margin-bottom: 25px;
+        }
+
+        .control-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .layout-tabs {
+            display: flex;
+            gap: 15px;
+            background: var(--bg-card);
+            padding: 8px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .layout-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .layout-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-btn.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(255,165,0,0.5);
+        }
+
+        .theme-btn-label {
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Theme Preview Colors */
+        .theme-default { background: linear-gradient(135deg, #e0e0e0, #c0c0c0); }
+        .theme-black { background: linear-gradient(135deg, #2a2a2a, #1a1a1a); }
+        .theme-gaming { background: linear-gradient(135deg, #1a1a2e, #00ff88); }
+        .theme-rgb { 
+            background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+            animation: rgbShift 3s infinite;
+        }
+        .theme-apple { background: linear-gradient(135deg, #ffffff, #f0f0f0); }
+        .theme-cyberpunk { background: linear-gradient(135deg, #ff0080, #00ffff); }
+        .theme-pastel { background: linear-gradient(135deg, #ffd1dc, #b8a4ff); }
+        .theme-neon { background: linear-gradient(135deg, #0a0a0a, #00ffff); }
+
+        @keyframes rgbShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+        }
+
+        /* Keyboard Container */
+        .keyboard-section {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+
+        .keyboard-wrapper {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .keyboard-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .key {
+            background: #d5d5d5;
+            border: none;
+            border-radius: 5px;
+            min-width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 3px 0 #a0a0a0, 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            user-select: none;
+        }
+
+        .key:active,
+        .key.pressed {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #a0a0a0, 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .key.tested {
+            background: #90EE90;
+            animation: keyTest 0.3s ease;
+        }
+
+        @keyframes keyTest {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+        }
+
+        /* Key Sizes */
+        .key-15 { min-width: 78px; }
+        .key-175 { min-width: 91px; }
+        .key-2 { min-width: 104px; }
+        .key-225 { min-width: 117px; }
+        .key-275 { min-width: 143px; }
+        .key-625 { min-width: 325px; }
+        .key-125 { min-width: 65px; }
+
+        /* Theme Styles */
+        .theme-style-default .key {
+            background: #d5d5d5;
+            color: #333;
+            box-shadow: 0 3px 0 #a0a0a0, 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .theme-style-default .key.tested {
+            background: #90EE90;
+        }
+
+        .theme-style-black .keyboard-wrapper {
+            background: #2d2d3d;
+        }
+
+        .theme-style-black .key {
+            background: linear-gradient(180deg, #3a3a4a, #2a2a3a);
+            color: #e0e0e0;
+            box-shadow: 0 3px 0 #1a1a2a, 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .theme-style-black .key.tested {
+            background: linear-gradient(180deg, #5a5a6a, #4a4a5a);
+        }
+
+        .theme-style-gaming .keyboard-wrapper {
+            background: #0f0f1e;
+        }
+
+        .theme-style-gaming .key {
+            background: linear-gradient(180deg, #1a1a2e, #0f0f1e);
+            color: #00ff88;
+            box-shadow: 0 3px 0 #0a0a12, 0 4px 8px rgba(0,0,0,0.5);
+            border: 1px solid #16213e;
+        }
+
+        .theme-style-gaming .key.tested {
+            background: linear-gradient(180deg, #00ff88, #00cc6a);
+            color: #0f0f1e;
+            box-shadow: 0 0 15px rgba(0,255,136,0.5);
+        }
+
+        .theme-style-rgb .keyboard-wrapper {
+            background: #1a1a1a;
+        }
+
+        .theme-style-rgb .key {
+            background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+            background-size: 200% 200%;
+            color: white;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.5), 0 4px 12px rgba(131,56,236,0.4);
+            animation: rgbGlow 3s infinite;
+        }
+
+        @keyframes rgbGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .theme-style-rgb .key.tested {
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+            animation: rgbGlow 3s infinite, keyTest 0.3s ease;
+        }
+
+        .theme-style-apple .keyboard-wrapper {
+            background: #f5f5f7;
+        }
+
+        .theme-style-apple .key {
+            background: linear-gradient(180deg, #ffffff, #f0f0f0);
+            color: #1d1d1f;
+            box-shadow: 0 1px 0 #d0d0d0, 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            font-weight: 400;
+        }
+
+        .theme-style-apple .key.tested {
+            background: linear-gradient(180deg, #007aff, #0051d5);
+            color: white;
+        }
+
+        .theme-style-cyberpunk .keyboard-wrapper {
+            background: #0a0014;
+        }
+
+        .theme-style-cyberpunk .key {
+            background: linear-gradient(180deg, #ff0080, #7928ca);
+            color: white;
+            box-shadow: 0 3px 0 #5a0040, 0 4px 12px rgba(255,0,128,0.5);
+            border: 1px solid #ff0080;
+        }
+
+        .theme-style-cyberpunk .key.tested {
+            background: linear-gradient(180deg, #00ffff, #00cccc);
+            color: #0a0014;
+            box-shadow: 0 0 20px rgba(0,255,255,0.8);
+        }
+
+        .theme-style-pastel .keyboard-wrapper {
+            background: #fff5f8;
+        }
+
+        .theme-style-pastel .key {
+            background: linear-gradient(180deg, #ffd1dc, #ffb6c1);
+            color: #6b4c7a;
+            box-shadow: 0 3px 0 #ffb3d9, 0 4px 8px rgba(255,177,217,0.3);
+        }
+
+        .theme-style-pastel .key.tested {
+            background: linear-gradient(180deg, #b8a4ff, #9b7dff);
+            color: white;
+        }
+
+        .theme-style-neon .keyboard-wrapper {
+            background: #000000;
+        }
+
+        .theme-style-neon .key {
+            background: #0a0a0a;
+            color: #00ffff;
+            box-shadow: 0 0 10px rgba(0,255,255,0.5), inset 0 0 5px rgba(0,255,255,0.2);
+            border: 2px solid #00ffff;
+        }
+
+        .theme-style-neon .key.tested {
+            background: #00ffff;
+            color: #0a0a0a;
+            box-shadow: 0 0 25px rgba(0,255,255,1);
+        }
+
+        /* Progress Section */
+        .progress-section {
+            max-width: 1600px;
+            margin: 30px auto 0;
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .progress-stats {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar-container {
+            background: var(--bg-card);
+            height: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px 35px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        @media (max-width: 1400px) {
+            .keyboard-section {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .app-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .key {
+                min-width: 42px;
+                height: 42px;
+                font-size: 11px;
+            }
+
+            .keyboard-section {
+                padding: 20px;
+            }
+
+            .keyboard-wrapper {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <section class="hero" id="landingPage">
+        <div class="hero-content">
+            <h1 class="hero-title">KeyTest Pro</h1>
+            <p class="hero-subtitle">Professional keyboard testing made simple and elegant</p>
+            
+            <div class="hero-features">
+                <div class="feature-item">
+                    <i class="fas fa-keyboard"></i>
+                    <span>3 Layouts</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-palette"></i>
+                    <span>8 Themes</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Live Progress</span>
+                </div>
+            </div>
+
+            <button class="cta-btn" onclick="startTesting()">
+                <i class="fas fa-play"></i> Start Testing
+            </button>
+        </div>
+    </section>
+
+    <!-- Main App -->
+    <section class="app-section" id="appSection">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="app-logo">
+                <i class="fas fa-keyboard"></i> KeyTest Pro
+            </div>
+            <button class="back-btn" onclick="backToHome()">
+                <i class="fas fa-home"></i> Back to Home
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-container">
+            <div class="row">
+                <div class="col-lg-4 control-section">
+                    <div class="control-label">Keyboard Layout</div>
+                    <div class="layout-tabs">
+                        <button class="layout-tab active" data-layout="full">Full</button>
+                        <button class="layout-tab" data-layout="tkl">TKL</button>
+                        <button class="layout-tab" data-layout="75">75%</button>
+                    </div>
+                </div>
+                <div class="col-lg-8 control-section">
+                    <div class="control-label">Choose Theme</div>
+                    <div class="theme-selector">
+                        <div class="theme-btn theme-default active" data-theme="default" title="Default">
+                            <div class="theme-btn-label">Default</div>
+                        </div>
+                        <div class="theme-btn theme-black" data-theme="black" title="Black">
+                            <div class="theme-btn-label">Black</div>
+                        </div>
+                        <div class="theme-btn theme-gaming" data-theme="gaming" title="Gaming">
+                            <div class="theme-btn-label">Gaming</div>
+                        </div>
+                        <div class="theme-btn theme-rgb" data-theme="rgb" title="RGB">
+                            <div class="theme-btn-label">RGB</div>
+                        </div>
+                        <div class="theme-btn theme-apple" data-theme="apple" title="Apple">
+                            <div class="theme-btn-label">Apple</div>
+                        </div>
+                        <div class="theme-btn theme-cyberpunk" data-theme="cyberpunk" title="Cyberpunk">
+                            <div class="theme-btn-label">Cyberpunk</div>
+                        </div>
+                        <div class="theme-btn theme-pastel" data-theme="pastel" title="Pastel">
+                            <div class="theme-btn-label">Pastel</div>
+                        </div>
+                        <div class="theme-btn theme-neon" data-theme="neon" title="Neon">
+                            <div class="theme-btn-label">Neon</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyboard -->
+        <div class="keyboard-section">
+            <div class="keyboard-wrapper theme-style-default" id="keyboardWrapper">
+                <div id="keyboard"></div>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <div class="progress-title">
+                    <i class="fas fa-chart-bar"></i> Testing Progress
+                </div>
+                <div class="progress-stats">
+                    <strong id="testedCount">0</strong> / <strong id="totalKeys">0</strong> keys tested
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar">
+                    <span id="percentage">0%</span>
+                </div>
+            </div>
+            <div class="text-center">
+                <button class="reset-button" onclick="resetTest()">
+                    <i class="fas fa-redo"></i> Reset Test
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Keyboard Layouts
+        const layouts = {
+            full: [
+                [
+                    {key: 'ESC', code: 'Escape'},
+                    {key: 'F1', code: 'F1'}, {key: 'F2', code: 'F2'}, {key: 'F3', code: 'F3'}, {key: 'F4', code: 'F4'},
+                    {key: 'F5', code: 'F5'}, {key: 'F6', code: 'F6'}, {key: 'F7', code: 'F7'}, {key: 'F8', code: 'F8'},
+                    {key: 'F9', code: 'F9'}, {key: 'F10', code: 'F10'}, {key: 'F11', code: 'F11'}, {key: 'F12', code: 'F12'},
+                    {key: 'Prt Sc', code: 'PrintScreen'}, {key: 'Scr Lk', code: 'ScrollLock'}, {key: 'Pause', code: 'Pause'}
+                ],
+                [
+                    {key: '`', code: 'Backquote'}, {key: '1', code: 'Digit1'}, {key: '2', code: 'Digit2'}, {key: '3', code: 'Digit3'},
+                    {key: '4', code: 'Digit4'}, {key: '5', code: 'Digit5'}, {key: '6', code: 'Digit6'}, {key: '7', code: 'Digit7'},
+                    {key: '8', code: 'Digit8'}, {key: '9', code: 'Digit9'}, {key: '0', code: 'Digit0'}, {key: '-', code: 'Minus'},
+                    {key: '=', code: 'Equal'}, {key: 'Backspace', code: 'Backspace', size: 2},
+                    {key: 'Insert', code: 'Insert'}, {key: 'Home', code: 'Home'}, {key: 'Pg Up', code: 'PageUp'},
+                    {key: 'NumLk', code: 'NumLock'}, {key: '/', code: 'NumpadDivide'}, {key: '×', code: 'NumpadMultiply'}, {key: '-', code: 'NumpadSubtract'}
+                ],
+                [
+                    {key: 'Tab', code: 'Tab', size: 1.5},
+                    {key: 'Q', code: 'KeyQ'}, {key: 'W', code: 'KeyW'}, {key: 'E', code: 'KeyE'}, {key: 'R', code: 'KeyR'},
+                    {key: 'T', code: 'KeyT'}, {key: 'Y', code: 'KeyY'}, {key: 'U', code: 'KeyU'}, {key: 'I', code: 'KeyI'},
+                    {key: 'O', code: 'KeyO'}, {key: 'P', code: 'KeyP'}, {key: '[', code: 'BracketLeft'}, {key: ']', code: 'BracketRight'},
+                    {key: '\\', code: 'Backslash', size: 1.5},
+                    {key: 'Delete', code: 'Delete'}, {key: 'End', code: 'End'}, {key: 'Pg Dn', code: 'PageDown'},
+                    {key: '7', code: 'Numpad7'}, {key: '8', code: 'Numpad8'}, {key: '9', code: 'Numpad9'}, {key: '+', code: 'NumpadAdd', height: 2}
+                ],
+                [
+                    {key: 'Caps', code: 'CapsLock', size: 1.75},
+                    {key: 'A', code: 'KeyA'}, {key: 'S', code: 'KeyS'}, {key: 'D', code: 'KeyD'}, {key: 'F', code: 'KeyF'},
+                    {key: 'G', code: 'KeyG'}, {key: 'H', code: 'KeyH'}, {key: 'J', code: 'KeyJ'}, {key: 'K', code: 'KeyK'},
+                    {key: 'L', code: 'KeyL'}, {key: ';', code: 'Semicolon'}, {key: "'", code: 'Quote'},
+                    {key: 'Enter', code: 'Enter', size: 2.25},
+                    {key: '4', code: 'Numpad4'}, {key: '5', code: 'Numpad5'}, {key: '6', code: 'Numpad6'}
+                ],
+                [
+                    {key: 'Shift', code: 'ShiftLeft', size: 2.25},
+                    {key: 'Z', code: 'KeyZ'}, {key: 'X', code: 'KeyX'}, {key: 'C', code: 'KeyC'}, {key: 'V', code: 'KeyV'},
+                    {key: 'B', code: 'KeyB'}, {key: 'N', code: 'KeyN'}, {key: 'M', code: 'KeyM'}, {key: ',', code: 'Comma'},
+                    {key: '.', code: 'Period'}, {key: '/', code: 'Slash'}, {key: 'Shift', code: 'ShiftRight', size: 2.75},
+                    {key: '↑', code: 'ArrowUp'},
+                    {key: '1', code: 'Numpad1'}, {key: '2', code: 'Numpad2'}, {key: '3', code: 'Numpad3'}, {key: 'Enter', code: 'NumpadEnter', height: 2}
+                ],
+                [
+                    {key: 'Ctrl', code: 'ControlLeft', size: 1.25}, {key: '⊞', code: 'MetaLeft', size: 1.25}, {key: 'Alt', code: 'AltLeft', size: 1.25},
+                    {key: 'Space', code: 'Space', size: 6.25},
+                    {key: 'Alt', code: 'AltRight', size: 1.25}, {key: '☰', code: 'ContextMenu', size: 1.25}, {key: 'Ctrl', code: 'ControlRight', size: 1.25},
+                    {key: '←', code: 'ArrowLeft'}, {key: '↓', code: 'ArrowDown'}, {key: '→', code: 'ArrowRight'},
+                    {key: '0', code: 'Numpad0', size: 2}, {key: '.', code: 'NumpadDecimal'}
+                ]
+            ],
+            tkl: [
+                [
+                    {key: 'ESC', code: 'Escape'},
+                    {key: 'F1', code: 'F1'}, {key: 'F2', code: 'F2'}, {key: 'F3', code: 'F3'}, {key: 'F4', code: 'F4'},
+                    {key: 'F5', code: 'F5'}, {key: 'F6', code: 'F6'}, {key: 'F7', code: 'F7'}, {key: 'F8', code: 'F8'},
+                    {key: 'F9', code: 'F9'}, {key: 'F10', code: 'F10'}, {key: 'F11', code: 'F11'}, {key: 'F12', code: 'F12'},
+                    {key: 'Prt Sc', code: 'PrintScreen'}, {key: 'Scr Lk', code: 'ScrollLock'}, {key: 'Pause', code: 'Pause'}
+                ],
+                [
+                    {key: '`', code: 'Backquote'}, {key: '1', code: 'Digit1'}, {key: '2', code: 'Digit2'}, {key: '3', code: 'Digit3'},
+                    {key: '4', code: 'Digit4'}, {key: '5', code: 'Digit5'}, {key: '6', code: 'Digit6'}, {key: '7', code: 'Digit7'},
+                    {key: '8', code: 'Digit8'}, {key: '9', code: 'Digit9'}, {key: '0', code: 'Digit0'}, {key: '-', code: 'Minus'},
+                    {key: '=', code: 'Equal'}, {key: 'Backspace', code: 'Backspace', size: 2},
+                    {key: 'Insert', code: 'Insert'}, {key: 'Home', code: 'Home'}, {key: 'Pg Up', code: 'PageUp'}
+                ],
+                [
+                    {key: 'Tab', code: 'Tab', size: 1.5},
+                    {key: 'Q', code: 'KeyQ'}, {key: 'W', code: 'KeyW'}, {key: 'E', code: 'KeyE'}, {key: 'R', code: 'KeyR'},
+                    {key: 'T', code: 'KeyT'}, {key: 'Y', code: 'KeyY'}, {key: 'U', code: 'KeyU'}, {key: 'I', code: 'KeyI'},
+                    {key: 'O', code: 'KeyO'}, {key: 'P', code: 'KeyP'}, {key: '[', code: 'BracketLeft'}, {key: ']', code: 'BracketRight'},
+                    {key: '\\', code: 'Backslash', size: 1.5},
+                    {key: 'Delete', code: 'Delete'}, {key: 'End', code: 'End'}, {key: 'Pg Dn', code: 'PageDown'}
+                ],
+                [
+                    {key: 'Caps', code: 'CapsLock', size: 1.75},
+                    {key: 'A', code: 'KeyA'}, {key: 'S', code: 'KeyS'}, {key: 'D', code: 'KeyD'}, {key: 'F', code: 'KeyF'},
+                    {key: 'G', code: 'KeyG'}, {key: 'H', code: 'KeyH'}, {key: 'J', code: 'KeyJ'}, {key: 'K', code: 'KeyK'},
+                    {key: 'L', code: 'KeyL'}, {key: ';', code: 'Semicolon'}, {key: "'", code: 'Quote'},
+                    {key: 'Enter', code: 'Enter', size: 2.25}
+                ],
+                [
+                    {key: 'Shift', code: 'ShiftLeft', size: 2.25},
+                    {key: 'Z', code: 'KeyZ'}, {key: 'X', code: 'KeyX'}, {key: 'C', code: 'KeyC'}, {key: 'V', code: 'KeyV'},
+                    {key: 'B', code: 'KeyB'}, {key: 'N', code: 'KeyN'}, {key: 'M', code: 'KeyM'}, {key: ',', code: 'Comma'},
+                    {key: '.', code: 'Period'}, {key: '/', code: 'Slash'}, {key: 'Shift', code: 'ShiftRight', size: 2.75},
+                    {key: '↑', code: 'ArrowUp'}
+                ],
+                [
+                    {key: 'Ctrl', code: 'ControlLeft', size: 1.25}, {key: '⊞', code: 'MetaLeft', size: 1.25}, {key: 'Alt', code: 'AltLeft', size: 1.25},
+                    {key: 'Space', code: 'Space', size: 6.25},
+                    {key: 'Alt', code: 'AltRight', size: 1.25}, {key: '☰', code: 'ContextMenu', size: 1.25}, {key: 'Ctrl', code: 'ControlRight', size: 1.25},
+                    {key: '←', code: 'ArrowLeft'}, {key: '↓', code: 'ArrowDown'}, {key: '→', code: 'ArrowRight'}
+                ]
+            ],
+            75: [
+                [
+                    {key: 'ESC', code: 'Escape'},
+                    {key: '1', code: 'Digit1'}, {key: '2', code: 'Digit2'}, {key: '3', code: 'Digit3'}, {key: '4', code: 'Digit4'},
+                    {key: '5', code: 'Digit5'}, {key: '6', code: 'Digit6'}, {key: '7', code: 'Digit7'}, {key: '8', code: 'Digit8'},
+                    {key: '9', code: 'Digit9'}, {key: '0', code: 'Digit0'}, {key: '-', code: 'Minus'}, {key: '=', code: 'Equal'},
+                    {key: 'Backspace', code: 'Backspace', size: 2}, {key: 'Del', code: 'Delete'}
+                ],
+                [
+                    {key: 'Tab', code: 'Tab', size: 1.5},
+                    {key: 'Q', code: 'KeyQ'}, {key: 'W', code: 'KeyW'}, {key: 'E', code: 'KeyE'}, {key: 'R', code: 'KeyR'},
+                    {key: 'T', code: 'KeyT'}, {key: 'Y', code: 'KeyY'}, {key: 'U', code: 'KeyU'}, {key: 'I', code: 'KeyI'},
+                    {key: 'O', code: 'KeyO'}, {key: 'P', code: 'KeyP'}, {key: '[', code: 'BracketLeft'}, {key: ']', code: 'BracketRight'},
+                    {key: '\\', code: 'Backslash', size: 1.5}, {key: 'Pg Up', code: 'PageUp'}
+                ],
+                [
+                    {key: 'Caps', code: 'CapsLock', size: 1.75},
+                    {key: 'A', code: 'KeyA'}, {key: 'S', code: 'KeyS'}, {key: 'D', code: 'KeyD'}, {key: 'F', code: 'KeyF'},
+                    {key: 'G', code: 'KeyG'}, {key: 'H', code: 'KeyH'}, {key: 'J', code: 'KeyJ'}, {key: 'K', code: 'KeyK'},
+                    {key: 'L', code: 'KeyL'}, {key: ';', code: 'Semicolon'}, {key: "'", code: 'Quote'},
+                    {key: 'Enter', code: 'Enter', size: 2.25}, {key: 'Pg Dn', code: 'PageDown'}
+                ],
+                [
+                    {key: 'Shift', code: 'ShiftLeft', size: 2.25},
+                    {key: 'Z', code: 'KeyZ'}, {key: 'X', code: 'KeyX'}, {key: 'C', code: 'KeyC'}, {key: 'V', code: 'KeyV'},
+                    {key: 'B', code: 'KeyB'}, {key: 'N', code: 'KeyN'}, {key: 'M', code: 'KeyM'}, {key: ',', code: 'Comma'},
+                    {key: '.', code: 'Period'}, {key: '/', code: 'Slash'}, {key: 'Shift', code: 'ShiftRight', size: 1.75},
+                    {key: '↑', code: 'ArrowUp'}, {key: 'End', code: 'End'}
+                ],
+                [
+                    {key: 'Ctrl', code: 'ControlLeft', size: 1.25}, {key: '⊞', code: 'MetaLeft', size: 1.25}, {key: 'Alt', code: 'AltLeft', size: 1.25},
+                    {key: 'Space', code: 'Space', size: 6.25},
+                    {key: 'Alt', code: 'AltRight', size: 1.25}, {key: 'Ctrl', code: 'ControlRight', size: 1.25},
+                    {key: '←', code: 'ArrowLeft'}, {key: '↓', code: 'ArrowDown'}, {key: '→', code: 'ArrowRight'}
+                ]
+            ]
+        };
+
+        let currentLayout = 'full';
+        let currentTheme = 'default';
+        let testedKeys = new Set();
+        let keyElements = {};
+
+        function startTesting() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('appSection').classList.add('active');
+            generateKeyboard(currentLayout);
+        }
+
+        function backToHome() {
+            document.getElementById('appSection').classList.remove('active');
+            document.getElementById('landingPage').style.display = 'flex';
+        }
+
+        function generateKeyboard(layout) {
+            const keyboard = document.getElementById('keyboard');
+            keyboard.innerHTML = '';
+            keyElements = {};
+            testedKeys.clear();
+
+            const layoutData = layouts[layout];
+            
+            layoutData.forEach((row, rowIndex) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'keyboard-row';
+
+                row.forEach((keyData, keyIndex) => {
+                    const keyDiv = document.createElement('div');
+                    keyDiv.className = 'key';
+                    keyDiv.textContent = keyData.key;
+                    keyDiv.dataset.code = keyData.code;
+
+                    // Add size class
+                    if (keyData.size) {
+                        const sizeClass = 'key-' + keyData.size.toString().replace('.', '');
+                        keyDiv.classList.add(sizeClass);
+                    }
+
+                    keyElements[keyData.code] = keyDiv;
+                    rowDiv.appendChild(keyDiv);
+                });
+
+                keyboard.appendChild(rowDiv);
+            });
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = Object.keys(keyElements).length;
+            const tested = testedKeys.size;
+            const percentage = total > 0 ? Math.round((tested / total) * 100) : 0;
+
+            document.getElementById('testedCount').textContent = tested;
+            document.getElementById('totalKeys').textContent = total;
+            document.getElementById('percentage').textContent = percentage + '%';
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        function handleKeyPress(code) {
+            const keyElement = keyElements[code];
+            if (keyElement) {
+                keyElement.classList.add('pressed');
+                if (!keyElement.classList.contains('tested')) {
+                    keyElement.classList.add('tested');
+                    testedKeys.add(code);
+                    updateStats();
+                }
+                setTimeout(() => keyElement.classList.remove('pressed'), 100);
+            }
+        }
+
+        function resetTest() {
+            testedKeys.clear();
+            Object.values(keyElements).forEach(key => {
+                key.classList.remove('tested', 'pressed');
+            });
+            updateStats();
+        }
+
+        // Event Listeners
+        document.addEventListener('keydown', (e) => {
+            e.preventDefault();
+            handleKeyPress(e.code);
+        });
+
+        // Layout switcher
+        document.querySelectorAll('.layout-tab').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.layout-tab').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentLayout = this.dataset.layout;
+                generateKeyboard(currentLayout);
+            });
+        });
+
+        // Theme switcher
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentTheme = this.dataset.theme;
+                document.getElementById('keyboardWrapper').className = `keyboard-wrapper theme-style-${currentTheme}`;
+            });
+        });
+    </script>
+</body>
+</html>
